@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Lost & Found – Syntax Squad</title>
+
+<style>
+:root {
+  --primary:#1D72FF;
+  --secondary:#3BC46E;
+  --accent:#9C4DFF;
+  --warning:#FF9D2E;
+  --error:#FF3A3A;
+  --bg:#F5F7FA;
+  --card-bg:#ffffff;
+  --text:#1A1A1A;
+  --radius:20px;
+  --shadow:0 18px 45px rgba(15, 23, 42, 0.18);
+  --transition:0.3s ease;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Layout */
+
+.app {
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 22px;
+  margin-bottom:18px;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg, rgba(29,114,255,0.1), rgba(156,77,255,0.1));
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(15,23,42,0.08);
+}
+
+.logo{
+  font-weight:700;
+  font-size:1.3rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.nav-btn{
+  border:none;
+  padding:8px 14px;
+  border-radius:999px;
+  background:transparent;
+  color:var(--text);
+  font-size:0.9rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  transition:var(--transition);
+}
+
+.nav-btn span{
+  font-size:1rem;
+}
+
+.nav-btn.active,
+.nav-btn:hover{
+  background:var(--primary);
+  color:white;
+  box-shadow:0 12px 30px rgba(29,114,255,0.35);
+}
+
+/* Pages */
+
+main{
+  margin-bottom:40px;
+}
+
+.page{
+  display:none;
+  animation:fadeIn 0.35s ease;
+}
+
+.page.active{
+  display:block;
+}
+
+@keyframes fadeIn {
+  from{opacity:0; transform:translateY(6px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Cards */
+
+.card{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:-60px;
+  right:-60px;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:radial-gradient(circle at center, rgba(29,114,255,0.18), transparent 70%);
+  z-index:-1;
+}
+
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.card-title{
+  font-size:1.2rem;
+  font-weight:600;
+}
+
+.badge{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:0.75rem;
+  background:rgba(29,114,255,0.08);
+  color:var(--primary);
+}
+
+/* Hero */
+
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);
+  gap:24px;
+  align-items:center;
+}
+
+.hero-title{
+  font-size:2.1rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.hero-subtitle{
+  font-size:1rem;
+  opacity:0.8;
+  margin-bottom:18px;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.btn{
+  border:none;
+  padding:12px 18px;
+  border-radius:999px;
+  font-size:0.95rem;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:var(--transition);
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:white;
+  box-shadow:0 16px 35px rgba(29,114,255,0.35);
+}
+
+.btn-primary:hover{
+  transform:translateY(-1px) scale(1.02);
+}
+
+.btn-accent{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 16px 35px rgba(156,77,255,0.35);
+}
+
+.btn-accent:hover{
+  transform:translateY(-1px) scale(1.02);
+}
+
+.hero-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(59,196,110,0.1);
+  color:var(--secondary);
+  font-size:0.82rem;
+  margin-bottom:10px;
+}
+
+.hero-visual{
+  border-radius:26px;
+  padding:20px;
+  background:linear-gradient(145deg, #1d72ff, #9c4dff);
+  color:white;
+  box-shadow:0 20px 50px rgba(15,23,42,0.7);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-visual::after{
+  content:"";
+  position:absolute;
+  bottom:-60px;
+  left:-40px;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle at center, rgba(59,196,110,0.7), transparent 70%);
+}
+
+.hero-visual h3{
+  font-size:1.1rem;
+  margin-bottom:10px;
+}
+
+.hero-visual-list{
+  list-style:none;
+  font-size:0.88rem;
+}
+
+.hero-visual-list li{
+  margin-bottom:6px;
+}
+
+/* Forms */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px 18px;
+  margin-top:10px;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+label{
+  font-size:0.85rem;
+  font-weight:500;
+}
+
+input, select, textarea{
+  padding:10px 12px;
+  border-radius:12px;
+  border:2px solid #E0E3E7;
+  outline:none;
+  font-size:0.9rem;
+  background:white;
+  transition:var(--transition);
+}
+
+textarea{
+  min-height:70px;
+  resize:vertical;
+}
+
+input:focus, select:focus, textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px rgba(29,114,255,0.15);
+}
+
+/* Search */
+
+.search-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+
+.search-bar input{
+  flex:1;
+}
+
+.chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+  font-size:0.8rem;
+}
+
+.chip{
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(148,163,184,0.2);
+}
+
+/* Item cards */
+
+.items-grid{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+}
+
+.item-card{
+  background:white;
+  border-radius:18px;
+  box-shadow:0 10px 28px rgba(15,23,42,0.12);
+  padding:12px;
+  overflow:hidden;
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+
+.item-card:hover{
+  transform:translateY(-3px) scale(1.01);
+  box-shadow:0 16px 40px rgba(15,23,42,0.2);
+}
+
+.item-img{
+  width:100%;
+  height:150px;
+  border-radius:14px;
+  object-fit:cover;
+  background:#e5e7eb;
+  margin-bottom:8px;
+}
+
+.item-meta{
+  font-size:0.78rem;
+  opacity:0.8;
+}
+
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:0.7rem;
+  margin-top:6px;
+}
+
+.status-await{
+  background:rgba(156,77,255,0.1);
+  color:var(--accent);
+}
+
+.status-claimed{
+  background:rgba(59,196,110,0.12);
+  color:var(--secondary);
+}
+
+/* Toast */
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 16px;
+  border-radius:999px;
+  background:var(--secondary);
+  color:white;
+  font-size:0.85rem;
+  box-shadow:0 15px 35px rgba(15,23,42,0.45);
+  display:none;
+  z-index:100;
+}
+
+/* Stepper */
+
+.stepper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:14px 0 20px;
+}
+
+.step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:0.75rem;
+}
+
+.step-circle{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:2px solid rgba(148,163,184,0.7);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.8rem;
+}
+
+.step.active .step-circle{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+
+.step-line{
+  flex:1;
+  height:2px;
+  background:linear-gradient(to right, rgba(148,163,184,0.5), rgba(148,163,184,0.1));
+  margin:0 6px;
+}
+
+/* History */
+
+.history-tabs{
+  display:flex;
+  gap:8px;
+  margin:10px 0 14px;
+}
+
+.tab-btn{
+  flex:1;
+  border:none;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(148,163,184,0.18);
+  cursor:pointer;
+  font-size:0.85rem;
+  transition:var(--transition);
+}
+
+.tab-btn.active{
+  background:var(--primary);
+  color:white;
+}
+
+/* Admin style */
+
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
+  margin-top:10px;
+}
+
+.admin-card{
+  border-radius:18px;
+  padding:14px;
+  color:white;
+  background:linear-gradient(135deg,#020617,#111827);
+  box-shadow:0 18px 45px rgba(0,0,0,0.65);
+  position:relative;
+  overflow:hidden;
+}
+
+.admin-card::after{
+  content:"";
+  position:absolute;
+  top:-40px;
+  right:-30px;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle at center, rgba(59,196,110,0.7),transparent 70%);
+}
+
+/* Responsive */
+
+@media (max-width:880px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+}
+
+@media (max-width:600px){
+  .card{
+    padding:18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="logo">
+      🔍 Smart Lost & Found
+      <span style="font-size:0.8rem;opacity:0.7;">by Syntax Squad</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-target="homePage"><span>🏠</span>Home</button>
+      <button class="nav-btn" data-target="searchPage"><span>🔎</span>Search</button>
+      <button class="nav-btn" data-target="foundPage"><span>📤</span>Report Found</button>
+      <button class="nav-btn" data-target="lostPage"><span>❓</span>Report Lost</button>
+      <button class="nav-btn" data-target="dashboardPage"><span>📋</span>Dashboard</button>
+      <button class="nav-btn" data-target="historyPage"><span>📜</span>History</button>
+      <button class="nav-btn" data-target="aboutPage"><span>ℹ</span>About</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page active">
+      <div class="card">
+        <div class="hero">
+          <div>
+            <div class="hero-pill">✅ Smart & Simple campus solution</div>
+            <h1 class="hero-title">Lost Something? We’ll Help You Find It.</h1>
+            <p class="hero-subtitle">
+              A modern, friendly, and trustworthy digital Lost & Found platform
+              for your college campus.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="goToPage('searchPage')">🔍 Search Items</button>
+              <button class="btn btn-accent" onclick="goToPage('foundPage')">📤 Report a Found Item</button>
+            </div>
+            <ul class="hero-visual-list">
+              <li>• Centralised digital platform for lost & found items.</li>
+              <li>• Easy upload with photo, location and contact.</li>
+              <li>• Fast search with filters and secure claim process.</li>
+            </ul>
+          </div>
+          <div class="hero-visual">
+            <h3>Campus Flow</h3>
+            <ul class="hero-visual-list">
+              <li>1️⃣ Finder uploads item</li>
+              <li>2️⃣ System stores & indexes</li>
+              <li>3️⃣ Owner searches & matches</li>
+              <li>4️⃣ Claim verification</li>
+              <li>5️⃣ Item safely returned</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH PAGE -->
+    <section id="searchPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔎 Search Lost Items</div>
+          <span class="badge">Intuitive Search</span>
+        </div>
+        <p style="font-size:0.85rem;opacity:0.75;">
+          Search by item name, type, color, or location. Matches are shown from found items reported by other students.
+        </p>
+
+        <form id="searchForm" class="search-bar">
+          <input type="text" id="searchQuery" placeholder="e.g. blue pen, ID card, bottle..." />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="chip-row">
+          <span class="chip">🔹 Filter by category & date</span>
+          <span class="chip">🔹 Shows contact & location of finder</span>
+        </div>
+
+        <div id="searchResults" class="items-grid"></div>
+      </div>
+    </section>
+
+    <!-- REPORT FOUND ITEM -->
+    <section id="foundPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📤 Report a Found Item</div>
+          <span class="badge">Photo Upload + Details</span>
+        </div>
+        <p style="font-size:0.85rem;opacity:0.75;">
+          Help someone get their belongings back. Fill in the details below. This will appear in search and history.
+        </p>
+
+        <form id="foundForm" style="margin-top:10px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Item Name</label>
+              <input type="text" id="foundName" placeholder="e.g. Black Pen, Wallet, ID Card" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="foundCategory" required>
+                <option value="">Select category</option>
+                <option>Stationery</option>
+                <option>Electronics</option>
+                <option>Bottle / Lunchbox</option>
+                <option>Books / Notes</option>
+                <option>ID Card / Documents</option>
+                <option>Others</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Location Found</label>
+              <input type="text" id="foundLocation" placeholder="e.g. C Block stairs, Library gate" required />
+            </div>
+            <div class="form-group">
+              <label>Your Name (Finder)</label>
+              <input type="text" id="foundFinder" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Contact (Phone / Email)</label>
+              <input type="text" id="foundContact" placeholder="So owner can reach you" required />
+            </div>
+            <div class="form-group">
+              <label>Upload Item Image (Choose file)</label>
+              <input type="file" id="foundImage" accept="image/*" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Short Description</label>
+            <textarea id="foundDescription" placeholder="Color, brand, special mark, etc."></textarea>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:12px;">
+            <button type="submit" class="btn btn-primary">✅ Submit Found Item</button>
+            <small style="font-size:0.78rem;opacity:0.7;">Will be stored in Found Items history & used for search.</small>
+          </div>
+          <div style="margin-top:12px;">
+            <img id="foundImagePreview" class="item-img" style="display:none;max-width:260px;" alt="Preview" />
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- REPORT LOST ITEM / CLAIM PAGE -->
+    <section id="lostPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">❓ Report a Lost Item / Claim</div>
+          <span class="badge">Secure Claim Verification</span>
+        </div>
+        <p style="font-size:0.85rem;opacity:0.75;">
+          If you lost something, describe it here. Admin/finder can use this for verification before handing it over.
+        </p>
+
+        <div class="stepper">
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <span>Request</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">2</div>
+            <span>Verification</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <span>Item Returned</span>
+          </div>
+        </div>
+
+        <form id="lostForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="lostOwner" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Student ID</label>
+              <input type="text" id="lostStudentId" placeholder="College ID number" required />
+            </div>
+            <div class="form-group">
+              <label>Lost Item Name</label>
+              <input type="text" id="lostItemName" placeholder="e.g. Blue Parker Pen" required />
+            </div>
+            <div class="form-group">
+              <label>Contact Info</label>
+              <input type="text" id="lostContact" placeholder="Phone / Email" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Proof / Description</label>
+            <textarea id="lostProof" placeholder="Color, serial no., unique marks, when/where you lost it, etc." required></textarea>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-accent">📩 Submit Lost Report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- USER DASHBOARD -->
+    <section id="dashboardPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 User Dashboard</div>
+          <span class="badge">Profile Basics</span>
+        </div>
+        <p style="font-size:0.85rem;opacity:0.75;">
+          Fill your basic college details once. We use this in your history & future claim requests.
+        </p>
+        <form id="profileForm" style="margin-top:10px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="profileName" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label>College Name</label>
+              <input type="text" id="profileCollege" placeholder="College Name" required />
+            </div>
+            <div class="form-group">
+              <label>Branch</label>
+              <input type="text" id="profileBranch" placeholder="e.g. CSE, AI/ML, ECE" required />
+            </div>
+            <div class="form-group">
+              <label>Year</label>
+              <select id="profileYear" required>
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Section</label>
+              <select id="profileSection" required>
+                <option value="">Select Section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+                <option>E</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Simple Admin-style overview -->
+      <div class="card" style="margin-top:18px;">
+        <div class="card-header">
+          <div class="card-title">🛠 Admin Style Overview (Local)</div>
+          <span class="badge">Dark Mode Cards</span>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-card">
+            <div style="font-size:0.8rem;opacity:0.8;">Pending Claims (Lost Reports)</div>
+            <div id="statLostCount" style="font-size:1.7rem;font-weight:700;margin-top:4px;">0</div>
+            <div style="font-size:0.75rem;opacity:0.75;margin-top:8px;">Reported by students, waiting for match.</div>
+          </div>
+          <div class="admin-card">
+            <div style="font-size:0.8rem;opacity:0.8;">Items Reported as Found</div>
+            <div id="statFoundCount" style="font-size:1.7rem;font-weight:700;margin-top:4px;">0</div>
+            <div style="font-size:0.75rem;opacity:0.75;margin-top:8px;">Visible in search & history.</div>
+          </div>
+          <div class="admin-card">
+            <div style="font-size:0.8rem;opacity:0.8;">Location Insights</div>
+            <div style="font-size:0.9rem;margin-top:4px;">Top spots:</div>
+            <ul id="statLocations" style="font-size:0.75rem;margin-top:6px;list-style:none;padding-left:0;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section id="historyPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 History</div>
+          <span class="badge">Your Activity</span>
+        </div>
+        <p style="font-size:0.85rem;opacity:0.75;">
+          View the history of items you (or anyone on this device) have reported as <strong>Found</strong> or <strong>Lost</strong>.
+          Each type is stored in its own segment.
+        </p>
+
+        <div class="history-tabs">
+          <button class="tab-btn active" data-tab="foundHistory">📦 Found Items History</button>
+          <button class="tab-btn" data-tab="lostHistory">❓ Lost / Reported Items History</button>
+        </div>
+
+        <div id="foundHistory" class="items-grid"></div>
+        <div id="lostHistory" class="items-grid" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="aboutPage" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">ℹ About & Support</div>
+          <span class="badge">Syntax Squad</span>
+        </div>
+        <p style="font-size:0.9rem;opacity:0.75;margin-bottom:10px;">
+          This Smart Lost & Found System is designed for colleges to reduce stress, save time,
+          and make it easy to track and recover lost belongings on campus.
+        </p>
+
+        <ul style="font-size:0.9rem;margin-left:18px;">
+          <li>✔ Smart & simple lost & found workflow.</li>
+          <li>✔ Benefits students and staff with a centralised digital platform.</li>
+          <li>✔ Built with HTML, CSS, and JavaScript (can be connected to Node.js / Python / PHP + MySQL / Firebase).</li>
+        </ul>
+
+        <div style="margin-top:16px;">
+          <h4 style="font-size:1rem;margin-bottom:6px;">👨‍💻 Team – Syntax Squad</h4>
+          <p style="font-size:0.88rem;opacity:0.8;">
+            B.Tech (1st Year) – Smart Lost & Found System Hackathon Idea.
+          </p>
+        </div>
+
+        <div style="margin-top:16px;">
+          <h4 style="font-size:1rem;margin-bottom:6px;">📧 Support</h4>
+          <p style="font-size:0.88rem;opacity:0.8;">
+            For demo purposes, add your college support email or contact details here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast">Saved successfully!</div>
+
+<script>
+/* ==== State & Storage ==== */
+let foundItems = [];
+let lostItems = [];
+
+function loadState(){
+  try{
+    foundItems = JSON.parse(localStorage.getItem("foundItems") || "[]");
+    lostItems = JSON.parse(localStorage.getItem("lostItems") || "[]");
+  }catch(e){
+    foundItems = [];
+    lostItems = [];
+  }
+}
+
+function saveState(){
+  localStorage.setItem("foundItems", JSON.stringify(foundItems));
+  localStorage.setItem("lostItems", JSON.stringify(lostItems));
+}
+
+/* ==== Page Navigation ==== */
+const navButtons = document.querySelectorAll(".nav-btn");
+const pages = document.querySelectorAll(".page");
+
+function goToPage(id){
+  pages.forEach(p => p.classList.remove("active"));
+  navButtons.forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelector(`.nav-btn[data-target="${id}"]`)?.classList.add("active");
+  if(id === "historyPage") renderHistory();
+  if(id === "dashboardPage") updateAdminStats();
+}
+
+navButtons.forEach(btn=>{
+  btn.addEventListener("click", () => goToPage(btn.dataset.target));
+});
+
+/* ==== Toast ==== */
+function showToast(message){
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.style.display = "block";
+  setTimeout(()=>{t.style.display="none";}, 2400);
+}
+
+/* ==== Found Form ==== */
+const foundForm = document.getElementById("foundForm");
+const foundImageInput = document.getElementById("foundImage");
+const foundImagePreview = document.getElementById("foundImagePreview");
+
+foundImageInput.addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) {foundImagePreview.style.display="none"; return;}
+  const reader = new FileReader();
+  reader.onload = ev => {
+    foundImagePreview.src = ev.target.result;
+    foundImagePreview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
+
+foundForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const name = document.getElementById("foundName").value.trim();
+  const category = document.getElementById("foundCategory").value;
+  const location = document.getElementById("foundLocation").value.trim();
+  const finder = document.getElementById("foundFinder").value.trim();
+  const contact = document.getElementById("foundContact").value.trim();
+  const description = document.getElementById("foundDescription").value.trim();
+
+  if(!name || !category || !location || !finder || !contact){
+    alert("Please fill all required fields.");
+    return;
+  }
+
+  const storeItem = (imageDataUrl) => {
+    const item = {
+      id: Date.now(),
+      name,
+      category,
+      location,
+      finder,
+      contact,
+      description,
+      date: new Date().toLocaleDateString(),
+      status:"Awaiting Claim",
+      image:imageDataUrl || null
+    };
+    foundItems.unshift(item);
+    saveState();
+    foundForm.reset();
+    foundImagePreview.style.display="none";
+    showToast("🎉 Item submitted successfully!");
+  };
+
+  const file = foundImageInput.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = ev => storeItem(ev.target.result);
+    reader.readAsDataURL(file);
+  }else{
+    storeItem(null);
+  }
+});
+
+/* ==== Lost Form ==== */
+const lostForm = document.getElementById("lostForm");
+lostForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const owner = document.getElementById("lostOwner").value.trim();
+  const studentId = document.getElementById("lostStudentId").value.trim();
+  const itemName = document.getElementById("lostItemName").value.trim();
+  const contact = document.getElementById("lostContact").value.trim();
+  const proof = document.getElementById("lostProof").value.trim();
+
+  if(!owner || !studentId || !itemName || !contact || !proof){
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const lostItem = {
+    id: Date.now(),
+    owner,
+    studentId,
+    itemName,
+    contact,
+    proof,
+    date: new Date().toLocaleDateString()
+  };
+  lostItems.unshift(lostItem);
+  saveState();
+  lostForm.reset();
+  showToast("📩 Lost report submitted!");
+});
+
+/* ==== Profile Form ==== */
+const profileForm = document.getElementById("profileForm");
+function loadProfile(){
+  const p = JSON.parse(localStorage.getItem("profile") || "null");
+  if(!p) return;
+  document.getElementById("profileName").value = p.name || "";
+  document.getElementById("profileCollege").value = p.college || "";
+  document.getElementById("profileBranch").value = p.branch || "";
+  document.getElementById("profileYear").value = p.year || "";
+  document.getElementById("profileSection").value = p.section || "";
+}
+
+profileForm.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const profile = {
+    name: document.getElementById("profileName").value.trim(),
+    college: document.getElementById("profileCollege").value.trim(),
+    branch: document.getElementById("profileBranch").value.trim(),
+    year: document.getElementById("profileYear").value,
+    section: document.getElementById("profileSection").value
+  };
+  localStorage.setItem("profile", JSON.stringify(profile));
+  showToast("💾 Profile saved!");
+});
+
+/* ==== Search ==== */
+const searchForm = document.getElementById("searchForm");
+const searchResults = document.getElementById("searchResults");
+
+function renderItems(list, container, showStatus = true, isFoundHistory = true){
+  container.innerHTML = "";
+  if(!list.length){
+    container.innerHTML = "<p style='font-size:0.85rem;opacity:0.7;'>No items yet.</p>";
+    return;
+  }
+  list.forEach(item=>{
+    const card = document.createElement("div");
+    card.className = "item-card";
+
+    const img = document.createElement("img");
+    img.className = "item-img";
+    if(item.image) img.src = item.image;
+    else img.style.display="none";
+
+    const title = document.createElement("div");
+    title.style.fontWeight = "600";
+    title.style.marginBottom = "4px";
+    title.textContent = isFoundHistory ? item.name : item.itemName;
+
+    const meta = document.createElement("div");
+    meta.className = "item-meta";
+    if(isFoundHistory){
+      meta.innerHTML = `
+        📂 ${item.category || ""}<br>
+        📍 ${item.location || ""}<br>
+        📅 ${item.date || ""}<br>
+        👤 Finder: ${item.finder || ""}<br>
+        ☎ Contact: ${item.contact || ""}`;
+    }else{
+      meta.innerHTML = `
+        👤 Owner: ${item.owner}<br>
+        🆔 ID: ${item.studentId}<br>
+        📅 Reported: ${item.date}<br>
+        ☎ Contact: ${item.contact}`;
+    }
+
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(meta);
+
+    if(showStatus && isFoundHistory){
+      const status = document.createElement("div");
+      status.className = "status-pill status-await";
+      status.innerHTML = "🟣 Awaiting Claim";
+      card.appendChild(status);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+searchForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const q = document.getElementById("searchQuery").value.trim().toLowerCase();
+  if(!q){
+    renderItems(foundItems, searchResults, true, true);
+    return;
+  }
+  const results = foundItems.filter(item =>
+    (item.name && item.name.toLowerCase().includes(q)) ||
+    (item.category && item.category.toLowerCase().includes(q)) ||
+    (item.description && item.description.toLowerCase().includes(q))
+  );
+  renderItems(results, searchResults, true, true);
+});
+
+/* ==== History ==== */
+const tabButtons = document.querySelectorAll(".tab-btn");
+const foundHistoryDiv = document.getElementById("foundHistory");
+const lostHistoryDiv = document.getElementById("lostHistory");
+
+tabButtons.forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    tabButtons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    if(btn.dataset.tab === "foundHistory"){
+      foundHistoryDiv.style.display = "grid";
+      lostHistoryDiv.style.display = "none";
+    }else{
+      foundHistoryDiv.style.display = "grid";
+      lostHistoryDiv.style.display = "grid";
+      foundHistoryDiv.style.display = "none";
+    }
+  });
+});
+
+function renderHistory(){
+  renderItems(foundItems, foundHistoryDiv, true, true);
+  renderItems(lostItems, lostHistoryDiv, false, false);
+}
+
+/* ==== Admin Stats ==== */
+function updateAdminStats(){
+  document.getElementById("statLostCount").textContent = lostItems.length;
+  document.getElementById("statFoundCount").textContent = foundItems.length;
+  const locMap = {};
+  foundItems.forEach(it=>{
+    if(!it.location) return;
+    locMap[it.location] = (locMap[it.location] || 0) + 1;
+  });
+  const locationsList = Object.entries(locMap).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const ul = document.getElementById("statLocations");
+  ul.innerHTML = "";
+  if(!locationsList.length){
+    ul.innerHTML = "<li>No data yet.</li>";
+    return;
+  }
+  locationsList.forEach(([loc,count])=>{
+    const li = document.createElement("li");
+    li.textContent = `${loc} – ${count} item(s)`;
+    ul.appendChild(li);
+  });
+}
+
+/* ==== Init ==== */
+loadState();
+loadProfile();
+renderItems(foundItems, searchResults, true, true);
+updateAdminStats();
+</script>
+
+</body>
+</html>
